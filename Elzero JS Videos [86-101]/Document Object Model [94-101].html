@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Object Model [94-101]</title>
+    <style>
+     body {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .assign {
+        text-align: center;
+        padding-top: 20px;
+      }
+      .assign input {
+        padding: 10px;
+        width: 300px;
+        border: 1px solid #ddd;
+      }
+      .assign input:focus {
+        outline: none;
+        border-color: #ccc;
+      }
+      .assign [title="Current"] {
+        padding: 20px;
+        margin: 10px auto;
+        width: 610px;
+        background-color: #f1f0f0;
+      }
+      .assign .classes-list {
+        padding: 20px;
+        margin: 10px auto;
+        width: 610px;
+        background-color: #f1f0f0;
+      }
+      .assign .classes-list h5 {
+        margin: 0 0 10px;
+        text-align: left;
+      }
+      .assign .classes-list div span {
+        background-color: #ff5722;
+        padding: 6px 10px 8px;
+        margin-right: 5px;
+        border-radius: 6px;
+        color: white;
+        display: inline-flex;
+      }
+      </style>
+</head>
+<body>
+
+<!-- 1 -->
+    <a class="open" href="https://google.com">Google</a>
+    <a class="open" href="https://elzero.org">Elzero</a>
+    <a class="not" href="https://facebook.com">Facebook</a>
+    <a class="linked" href="https://linkedin.com">Elzero</a>
+
+<!-- 2 -->
+    <div class="assign">
+      <input type="text" class="classes-to-add" placeholder="Add Classes" />
+      <input type="text" class="classes-to-remove" placeholder="Remove Classes" />
+      <div class="element current" title="Current">Current Element</div>
+      <div class="classes-list">
+        <h5>Current Element Class Lists</h5>
+        <div></div>
+      </div>
+    </div>
+  
+<!-- 3 -->
+<div class="our-element">Our Element</div>
+<p>Paragraph</p>
+
+<!-- 4 -->
+<div>
+  <span>Hello</span> 
+  We Need The Next Text Without Spaces
+   Elzero
+</div>
+
+<!-- 5 -->
+<div>Element</div>
+<span>Element</span>
+<p>Element</p>
+<article>Element</article>
+<section>Element</section>
+
+<script> 
+//1
+window.onload = function(){
+    let myLink = document.querySelectorAll("a")
+    for (let index = 0; index < myLink.length; index++) {
+    if (myLink[index].classList.contains("open")  && myLink[index].textContent === "Elzero"){
+    myLink[index].click()
+    break
+    }
+ }
+}
+
+//2
+let addInput = document.querySelector(".classes-to-add");
+let removeInput = document.querySelector(".classes-to-remove");
+let currentElement = document.querySelector("[title='Current']")
+let classesList = document.querySelector(".classes-list div")
+
+currentElement.className = ""
+
+ addInput.onblur = function(){
+     if(addInput.value !== ""){
+      let words = addInput.value.trim().toLowerCase().split(" ")
+      words.forEach(word => {
+        if(word !== ""){
+          currentElement.classList.add(word)
+        }
+      });
+      addInput.value = ""
+     }
+     showClasses()
+ }
+
+removeInput.onblur = function() {
+  if (removeInput.value !== "") {
+    let removedClasses = removeInput.value.trim().toLowerCase().split(" "); // ضفنا المسافة
+    
+    removedClasses.forEach(removed => {
+      if (removed !== "") { 
+        currentElement.classList.remove(removed);
+      }
+    });
+    removeInput.value = ""; 
+  }
+  showClasses()
+};
+
+function showClasses(){
+  classesList.innerHTML = ""
+  let classes = [...currentElement.classList].sort()
+  if (classes.length >0){
+    classes.forEach(item =>{
+      let span = document.createElement("span")
+      span.textContent = item
+      classesList.appendChild(span)
+    })
+  }else {
+    classesList.innerHTML = "No Classes To Show";
+  }
+}
+showClasses();
+
+//3
+let myP = document.getElementsByTagName("p")
+let element = document.getElementsByClassName("our-element")
+let before = document.createElement("div")
+let after = document.createElement("div")
+
+myP[0].remove() //التاج نيم والكلاس نيم بيرجعوا اراي يعني لام احدد العنصر من المصفوفة علي عكس querySelector
+
+before.textContent ="Start"
+before.title = "Start Element"
+before.dataset.value = "Start"
+
+after.textContent ="End"
+after.title = "End Element"
+after.dataset.value = "End"
+
+
+element[0].before(before) //نفس الفكرة هن لازم احدد الاندكس
+element[0].after(after)
+console.log(element)
+
+// 4
+let myDiv = document.querySelector("div")
+let myComment = myDiv.childNodes[3] //من اول السطر بتاع فتحة التاج بيتحسب اندكس بعني كل سطر اندكس
+console.log(myComment.nextSibling.textContent.trim())
+
+// 5
+document.addEventListener("click" , function(e){
+    console.log(`This Is ${e.target.tagName}`)
+})
+
+</script>
+</body>
+</html>
